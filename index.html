@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolve-Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --color-dark-purple: #1a082c;
+            --color-vibrant-purple: #7a31a1;
+            --color-vibrant-teal: #00d2b7;
+            --color-light-grey: #e9ecef;
+            --color-medium-grey: #6c757d;
+            --color-white: #ffffff;
+            --font-poppins: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: var(--font-poppins);
+            background-color: var(--color-dark-purple);
+            color: var(--color-light-grey);
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- Animated Emoji Background --- */
+        .emoji-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(100vw, -100vh) scale(0.8);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+        
+        .emoji:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-duration: 25s;
+            animation-delay: 2s;
+        }
+        .emoji:nth-child(2) {
+            top: 40%;
+            left: 20%;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+        .emoji:nth-child(3) {
+            top: 70%;
+            left: 50%;
+            animation-duration: 22s;
+            animation-delay: 8s;
+        }
+        .emoji:nth-child(4) {
+            top: 25%;
+            left: 80%;
+            animation-duration: 28s;
+            animation-delay: 1s;
+        }
+        .emoji:nth-child(5) {
+            top: 85%;
+            left: 90%;
+            animation-duration: 35s;
+            animation-delay: 10s;
+        }
+        /* End of Animated Emoji Background */
+
+        /* --- Existing CSS continues below --- */
+        
+        /* Animated Intro Screen */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-dark-purple);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: fadeOut 1s forwards 2s;
+        }
+
+        #intro-text {
+            font-size: 3rem;
+            color: var(--color-vibrant-teal);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fadeInScale 1s forwards 0.5s;
+            text-shadow: 0 0 15px var(--color-vibrant-teal);
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.5s;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Header & Hero Section */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--color-vibrant-purple);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-vibrant-teal);
+            text-transform: uppercase;
+        }
+
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-white);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: var(--color-light-grey);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            padding: 0.8rem 2rem;
+            background-color: var(--color-vibrant-teal);
+            color: var(--color-dark-purple);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 210, 183, 0.4);
+        }
+
+        /* Section styles */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--color-vibrant-purple);
+            margin-bottom: 3rem;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            flex: 1 1 300px;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            color: var(--color-vibrant-teal);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--color-vibrant-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--color-light-grey);
+            font-size: 0.9rem;
+        }
+
+        /* Backend Demo Section */
+        #backend-demo {
+            padding: 4rem 0;
+            background: linear-gradient(to bottom right, #2c0b4d, #1a082c);
+        }
+
+        .demo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .demo-container h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-container p {
+            margin-bottom: 2rem;
+        }
+        
+        .api-feature-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .api-feature-container h3 {
+            font-size: 1.25rem;
+            color: var(--color-vibrant-teal);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .api-feature-container input,
+        .api-feature-container button,
+        .api-feature-container textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .api-feature-container input,
+        .api-feature-container textarea {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--color-white);
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            resize: vertical;
+        }
+
+        .api-feature-container button {
+            background: linear-gradient(45deg, var(--color-vibrant-teal), var(--color-vibrant-purple));
+            color: var(--color-white);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .api-feature-container button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 210, 183, 0.3);
+        }
+
+        .api-feature-container button:disabled {
+            background: var(--color-medium-grey);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .response-container {
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            min-height: 100px;
+            width: 100%;
+            text-align: left;
+            white-space: pre-wrap;
+            animation: fadeIn 1s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow-x: auto;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--color-vibrant-teal);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 2px solid var(--color-vibrant-purple);
+            margin-top: 3rem;
+            color: var(--color-medium-grey);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emoji-background">
+        <span class="emoji">🌱</span>
+        <span class="emoji">💡</span>
+        <span class="emoji">🌍</span>
+        <span class="emoji">🤝</span>
+        <span class="emoji">🪙</span>
+    </div>
+
+    <div id="intro-screen">
+        <h1 id="intro-text">Evolve-Hub</h1>
+    </div>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">Evolve-Hub</div>
+        </header>
+
+        <section class="hero-section">
+            <h1>Redefining Value. Rewarding Impact.</h1>
+            <p>Evolve-Hub is a dynamic, blockchain-powered ecosystem that redefines the value of economic exchange by integrating positive societal impact into our daily lives.</p>
+        </section>
+        
+        <section class="section" id="backend-demo">
+            <div class="demo-container">
+                <h2>AI-Powered Demo</h2>
+                <p>These demos simulate how Evolve-Hub's AI components could analyze data and provide insights to drive positive change.</p>
+                
+                <!-- AI Problem Identifier with Input -->
+                <div class="api-feature-container">
+                    <h3>Problem Identifier ✨</h3>
+                    <p>Enter a societal problem to get a simulated report.</p>
+                    <input type="text" id="problem-input" placeholder="e.g., Food insecurity in urban areas">
+                    <button id="problem-identifier-btn">Simulate AI Analysis</button>
+                    <div id="problem-identifier-response" class="response-container"></div>
+                </div>
+
+                <!-- Project Idea Generator with Input -->
+                <div class="api-feature-container">
+                    <h3>Project Idea Generator ✨</h3>
+                    <p>Enter a project domain to get an AI-generated idea.</p>
+                    <input type="text" id="project-input" placeholder="e.g., electronics, education, environment">
+                    <button id="project-generator-btn">Generate Project Idea</button>
+                    <div id="project-generator-response" class="response-container"></div>
+                </div>
+
+                <!-- SIT Converter -->
+                <div class="api-feature-container">
+                    <h3>SIT Converter ✨</h3>
+                    <p>Enter a societal action to see its estimated SIT value.</p>
+                    <input type="text" id="sit-input" placeholder="e.g., Volunteering at a community kitchen">
+                    <button id="sit-converter-btn">Convert to SITs</button>
+                    <div id="sit-converter-response" class="response-container"></div>
+                </div>
+
+                <!-- Impact Score Analysis -->
+                <div class="api-feature-container">
+                    <h3>Impact Score Analysis ✨</h3>
+                    <p>Enter an Impact Score (1-1000) to get a profile analysis.</p>
+                    <input type="number" id="score-input" placeholder="e.g., 785">
+                    <button id="score-analyzer-btn">Analyze Score</button>
+                    <div id="score-analyzer-response" class="response-container"></div>
+                </div>
+
+                <!-- NEW: Conversation Starter -->
+                <div class="api-feature-container">
+                    <h3>Community Conversation Starter ✨</h3>
+                    <p>Enter a topic to generate a question for community discussion.</p>
+                    <input type="text" id="conversation-input" placeholder="e.g., Climate change solutions">
+                    <button id="conversation-btn">Generate Conversation Starter</button>
+                    <div id="conversation-response" class="response-container"></div>
+                </div>
+                
+                <!-- NEW: Mission Statement Generator -->
+                <div class="api-feature-container">
+                    <h3>Mission Statement Generator ✨</h3>
+                    <p>Enter a few keywords to generate a mission statement.</p>
+                    <input type="text" id="mission-keywords" placeholder="e.g., sustainable farming, local community, food waste">
+                    <button id="mission-btn">Generate Mission Statement</button>
+                    <div id="mission-response" class="response-container"></div>
+                </div>
+
+                <!-- NEW: Impact Report Summarizer -->
+                <div class="api-feature-container">
+                    <h3>Impact Report Summarizer ✨</h3>
+                    <p>Paste text from a report to get a brief summary.</p>
+                    <textarea id="summary-text" rows="5" placeholder="Paste your report text here..."></textarea>
+                    <button id="summary-btn">Summarize Report</button>
+                    <div id="summary-response" class="response-container"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section" id="the-problem">
+            <h2>The Problem</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-chart-line icon"></i>
+                    <h3>Short-Term Gains</h3>
+                    <p>Current systems prioritize competition and immediate profit, often at the expense of long-term societal well-being and sustainability.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-leaf icon"></i>
+                    <h3>Environmental Strain</h3>
+                    <p>A focus on consumption leads to environmental degradation and makes collective action on shared problems difficult.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-usd icon"></i>
+                    <h3>Disconnected Good</h3>
+                    <p>Doing good is often a separate activity, disconnected from the economic systems that drive our daily lives, making it optional instead of fundamental.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="the-solution">
+            <h2>The Innovative Solution</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-coins icon"></i>
+                    <h3>Societal Impact Tokens (SITs)</h3>
+                    <p>A new class of digital assets whose value is derived from verifiable, real-world positive impact, not speculation.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-book-open icon"></i>
+                    <h3>The Impact Ledger</h3>
+                    <p>A transparent, decentralized ledger that verifies and tracks positive societal actions through a network of validators.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-store icon"></i>
+                    <h3>Impact-Driven Commerce</h3>
+                    <p>Businesses can integrate SITs into their models, rewarding conscious consumerism and creating an "Evolve-conomy."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="how-it-works">
+            <h2>How it Works</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-hands-helping icon"></i>
+                    <h3>Earn SITs</h3>
+                    <p>Earn tokens by volunteering, providing mentorship, recycling, and other positive actions.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-seedling icon"></i>
+                    <h3>Invest in Change</h3>
+                    <p>Use your SITs to fund local projects, from community gardens to educational initiatives.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users icon"></i>
+                    <h3>Build Your Impact Score</h3>
+                    <p>Your score is a dynamic measure of your contributions, making you eligible for benefits and opportunities within the ecosystem.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Evolve-Hub. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get elements
+        const introScreen = document.getElementById('intro-screen');
+        const mainContent = document.querySelector('.container');
+
+        // All new buttons, inputs, and response containers
+        const problemInput = document.getElementById('problem-input');
+        const problemBtn = document.getElementById('problem-identifier-btn');
+        const problemResponse = document.getElementById('problem-identifier-response');
+
+        const projectInput = document.getElementById('project-input');
+        const projectBtn = document.getElementById('project-generator-btn');
+        const projectResponse = document.getElementById('project-generator-response');
+
+        const sitInput = document.getElementById('sit-input');
+        const sitBtn = document.getElementById('sit-converter-btn');
+        const sitResponse = document.getElementById('sit-converter-response');
+        
+        const scoreInput = document.getElementById('score-input');
+        const scoreBtn = document.getElementById('score-analyzer-btn');
+        const scoreResponse = document.getElementById('score-analyzer-response');
+
+        // New features
+        const conversationInput = document.getElementById('conversation-input');
+        const conversationBtn = document.getElementById('conversation-btn');
+        const conversationResponse = document.getElementById('conversation-response');
+
+        const missionKeywords = document.getElementById('mission-keywords');
+        const missionBtn = document.getElementById('mission-btn');
+        const missionResponse = document.getElementById('mission-response');
+
+        const summaryText = document.getElementById('summary-text');
+        const summaryBtn = document.getElementById('summary-btn');
+        const summaryResponse = document.getElementById('summary-response');
+
+        // Wait for the window to load before starting animations
+        window.onload = function() {
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                mainContent.style.opacity = '1';
+            }, 2500); // Intro screen fades out after 2.5 seconds
+        };
+
+        /**
+         * Generic function to call the Gemini API and handle responses.
+         * @param {string} prompt The text prompt to send to the API.
+         * @param {HTMLElement} responseContainer The DOM element to display the response in.
+         * @param {HTMLElement} button The button that triggered the request.
+         */
+        async function fetchGeminiAnalysis(prompt, responseContainer, button) {
+            button.disabled = true;
+            responseContainer.innerHTML = '<div class="loader"></div><p>Generating analysis...</p>';
+
+            const apiKey = "AIzaSyDb_mEVFENxpgbKjc-_Xo8r9eKnyV2BXC4"; // API key is handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            
+            // Implement exponential backoff for API calls
+            const maxRetries = 5;
+            let retries = 0;
+            let success = false;
+
+            while (retries < maxRetries && !success) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429) { // Too many requests
+                            const delay = Math.pow(2, retries) * 1000;
+                            console.log(`Rate limited. Retrying in ${delay}ms...`);
+                            await new Promise(res => setTimeout(res, delay));
+                            retries++;
+                            continue;
+                        }
+                        throw new Error(`API request failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+
+                        const text = result.candidates[0].content.parts[0].text;
+                        responseContainer.innerHTML = `<p>${text}</p>`;
+                        success = true;
+                    } else {
+                        throw new Error('Invalid API response structure.');
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    responseContainer.innerHTML = `<p>Error: ${error.message}. Please try again later.</p>`;
+                    success = true;
+                } finally {
+                    button.disabled = false;
+                }
+            }
+            if (!success) {
+                responseContainer.innerHTML = `<p>Max retries reached. Please try again later.</p>`;
+            }
+        }
+
+        // Add event listeners for each feature
+        problemBtn.addEventListener('click', () => {
+            const userProblem = problemInput.value.trim();
+            if (userProblem) {
+                const prompt = `Generate a short, simulated AI report (around 150 words) on the societal need of "${userProblem}". The report should propose a solution using a blockchain-powered ecosystem like Evolve-Hub, and explain how Societal Impact Tokens (SITs) could incentivize the solution. Use a professional, slightly technical tone. Do not use markdown formatting like bolding or lists.`;
+                fetchGeminiAnalysis(prompt, problemResponse, problemBtn);
+            } else {
+                problemResponse.innerHTML = `<p>Please enter a problem to analyze.</p>`;
+            }
+        });
+
+        projectBtn.addEventListener('click', () => {
+            const userDomain = projectInput.value.trim();
+            if (userDomain) {
+                const prompt = `Generate a single innovative project idea to address a global problem in the domain of "${userDomain}". The idea should be realistic and explain how a blockchain-based platform like Evolve-Hub could support it. Be specific but concise.`;
+                fetchGeminiAnalysis(prompt, projectResponse, projectBtn);
+            } else {
+                projectResponse.innerHTML = `<p>Please enter a project domain.</p>`;
+            }
+        });
+
+        sitBtn.addEventListener('click', () => {
+            const action = sitInput.value.trim();
+            if (action) {
+                const prompt = `Convert the following action into an estimated Societal Impact Token (SIT) value and provide a brief justification: "${action}". The response should be a short paragraph starting with "Estimated SITs: [Number] SITs."`;
+                fetchGeminiAnalysis(prompt, sitResponse, sitBtn);
+            } else {
+                sitResponse.innerHTML = `<p>Please enter an action to convert.</p>`;
+            }
+        });
+
+        scoreBtn.addEventListener('click', () => {
+            const score = parseInt(scoreInput.value, 10);
+            if (!isNaN(score) && score >= 1 && score <= 1000) {
+                const prompt = `Generate a paragraph describing what an Evolve-Hub Impact Score of ${score} might signify. Mention the types of actions a user could have taken to achieve this score, such as volunteering hours or participation in community projects. Use a positive and encouraging tone.`;
+                fetchGeminiAnalysis(prompt, scoreResponse, scoreBtn);
+            } else {
+                scoreResponse.innerHTML = `<p>Please enter a valid number between 1 and 1000.</p>`;
+            }
+        });
+
+        conversationBtn.addEventListener('click', () => {
+            const topic = conversationInput.value.trim();
+            if (topic) {
+                const prompt = `Generate a single, engaging, and thought-provoking question about the topic "${topic}" to start a community conversation. The question should be concise and open-ended.`;
+                fetchGeminiAnalysis(prompt, conversationResponse, conversationBtn);
+            } else {
+                conversationResponse.innerHTML = `<p>Please enter a topic to start a conversation.</p>`;
+            }
+        });
+
+        missionBtn.addEventListener('click', () => {
+            const keywords = missionKeywords.value.trim();
+            if (keywords) {
+                const prompt = `Generate a professional and inspiring mission statement (one sentence) for a company based on the keywords: "${keywords}". The mission statement should be clear and concise.`;
+                fetchGeminiAnalysis(prompt, missionResponse, missionBtn);
+            } else {
+                missionResponse.innerHTML = `<p>Please enter some keywords to generate a mission statement.</p>`;
+            }
+        });
+
+        summaryBtn.addEventListener('click', () => {
+            const textToSummarize = summaryText.value.trim();
+            if (textToSummarize) {
+                const prompt = `Summarize the following text into a single, concise paragraph: "${textToSummarize}"`;
+                fetchGeminiAnalysis(prompt, summaryResponse, summaryBtn);
+            } else {
+                summaryResponse.innerHTML = `<p>Please paste text to summarize.</p>`;
+            }
+        });
+
+    </script>
+</body>
+</html>
